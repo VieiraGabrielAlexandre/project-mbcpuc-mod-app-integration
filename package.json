@@ -1,0 +1,21 @@
+{
+  "name": "cloudnativeapp",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently -k \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+    "setup": "npm install --prefix backend && npm install --prefix frontend",
+    "test": "npm --prefix backend test && npm --prefix frontend test",
+    "build": "npm --prefix frontend run build",
+    "mock": "json-server --watch db.json --port 3001",
+    "lint": "eslint backend/src backend/test frontend --ext .js,.jsx --ignore-pattern .next",
+    "format": "prettier --write backend/src frontend/pages frontend/src",
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "json-server": "0.17.4",
+    "eslint": "^8.57.1",
+    "prettier": "^3.4.2",
+    "husky": "^8.0.3"
+  }
+}

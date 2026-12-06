@@ -1,0 +1,1 @@
+import {Typography,Button} from '@mui/material';export default function Home(){return <><Typography variant="h4">Gerenciamento de produtos</Typography><Typography>Projeto acadêmico — PUC Minas</Typography><Button href="/products">Acessar produtos</Button></>;}

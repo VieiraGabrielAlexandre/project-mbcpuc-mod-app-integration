@@ -1,0 +1,1 @@
+import {render,screen} from '@testing-library/react';import Home from '../pages/index';test('exibe acesso aos produtos',()=>{render(<Home/>);expect(screen.getByRole('link',{name:'Acessar produtos'})).toBeTruthy();});

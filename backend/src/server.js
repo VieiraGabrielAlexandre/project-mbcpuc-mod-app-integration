@@ -1,0 +1,2 @@
+const config=require('./config');const logger=require('./utils/logger');const {sequelize}=require('./models');const app=require('./app');
+async function main(){await sequelize.authenticate();await sequelize.getQueryInterface().describeTable('Product');const server=app.listen(config.port,()=>logger.info('API iniciada',{port:config.port}));for(const signal of ['SIGTERM','SIGINT'])process.once(signal,()=>server.close(async()=>{await sequelize.close();process.exit(0);}));}main().catch(err=>{logger.error(err.message);process.exit(1);});
